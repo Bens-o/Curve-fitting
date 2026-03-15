@@ -3,20 +3,21 @@ import numpy as np
 import math
 
 # Placeholder values for the sake of making the algorithm first.
-m = np.arange(0,4)
-w = np.arange(1,10)
-x = 5
+M = np.arange(0,4)
+w = np.arange(0,np.size(M))
+x = np.arange(0,4)
 
-# Initialising values
-functiony = 0
-term = np.zeros(np.size(m))
 
-for i in m:
+sum1 = w[0]
 
-    term[i] = w[i] * x**i
-    functiony = term[i] + functiony
+for i in M:
+    sum1 = sum1 + w[i]*(x**i)
 
-print(functiony)
+print(sum1)
 
-# To check the value each iteration produces.
-print(term)
+
+
+
+plt.plot(x, sum1)
+
+plt.show()
