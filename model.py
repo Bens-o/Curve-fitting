@@ -50,7 +50,7 @@ for i in range(np.size(Xt)):
     realFunc[i] = math.sin(2*math.pi*Xt[i])
 
 
-# Plotted both the sin function and the polynomial function respecively.
+# Plotted both the sin function and the polynomial function respecively
 plt.figure(1)
 plt.plot(Xt, realFunc)
 
