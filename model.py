@@ -13,7 +13,8 @@ Xt = np.array([0,0.25,0.5,0.75,1,1.25])
 
 # Placeholder values for the sake of making the model first.
 # M is the order the polynomial goes up to.
-# W is a range of placeholder values for the coefficients.
+# W is a range of placeholder values for the coefficients to be determined
+# using an error function.
 
 
 M = 4
@@ -32,22 +33,25 @@ for j in range(np.size(Xt)):
 
 # Error function comparing values of function y to the training data.
 
-error = np.zeros(np.size(t))
+errorVals = np.zeros(np.size(t))
 
 for i in range(np.size(t)):
-    error[i] = 0.5*((functiony[i] - t[i]) ** 2)
+    errorVals[i] = 0.5*((functiony[i] - t[i]) ** 2)
+
+error = sum(errorVals)
+
+# Printing values for function outputs and error values to check.
+print('Function: ',functiony)
+print('Error values: ',errorVals)
+print('Sum error: ',error)
+
+
+for i in range(np.size(t)):
+    functiony[i]
 
 
 
-# Printing values to check.
-print(functiony)
-print(error)
-
-
-# Generated values from the sin function.
-print(functiony)
-print(error)
-
+# The target function for comparison purposes. 
 realFunc = np.zeros(np.size(Xt))
 
 for i in range(np.size(Xt)):
@@ -55,11 +59,11 @@ for i in range(np.size(Xt)):
 
 
 
-# Plotted both the sin function and the polynomial function respecively
+# Plotting the target function.
 plt.figure(1)
 plt.plot(Xt, realFunc)
 
-
+# Plotting the polynomial function.
 plt.figure(2)
 plt.plot(Xt, functiony)
 plt.show()
